@@ -7,7 +7,7 @@
   "homepage": "https://image.yunserver.cv/developer",
   "repository": {
     "type": "git",
-    "url": "https://github.com/HuaAdmin/nebula-ai-mcp-server.git"
+    "url": "git+https://github.com/HuaAdmin/nebula-ai-mcp-server.git"
   },
   "bugs": {
     "url": "https://github.com/HuaAdmin/nebula-ai-mcp-server/issues"
@@ -34,8 +34,8 @@
   "type": "module",
   "main": "dist/index.js",
   "bin": {
-    "nebula-mcp": "./dist/index.js",
-    "nebula-ai-mcp-server": "./dist/index.js"
+    "nebula-mcp": "dist/index.js",
+    "nebula-ai-mcp-server": "dist/index.js"
   },
   "files": [
     "dist",

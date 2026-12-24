@@ -3,15 +3,44 @@ import { McpServer, ResourceTemplate } from '@modelcontextprotocol/sdk/server/mc
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod'
 import { NebulaClient } from './client.js'
+import { parseCliArgs, printHelp, runDoctorCommand, runSetupCommand } from './setup.js'
 
-const baseUrl = (process.env.NEBULA_API_BASE || 'https://image.yunserver.cv').trim()
-const apiKey = (process.env.NEBULA_API_KEY || '').trim()
+const DEFAULT_BASE_URL = 'https://image.yunserver.cv'
+const PACKAGE_VERSION = '1.1.0'
+
+let cliOpts
+try {
+  cliOpts = parseCliArgs(process.argv.slice(2))
+} catch (err) {
+  console.error(`参数错误：${err instanceof Error ? err.message : String(err)}`)
+  process.exit(1)
+}
+
+if (cliOpts.command === 'help') {
+  printHelp(PACKAGE_VERSION)
+  process.exit(0)
+}
+if (cliOpts.command === 'version') {
+  console.log(PACKAGE_VERSION)
+  process.exit(0)
+}
+if (cliOpts.command === 'setup') {
+  const code = await runSetupCommand(cliOpts, DEFAULT_BASE_URL)
+  process.exit(code)
+}
+if (cliOpts.command === 'doctor') {
+  const code = await runDoctorCommand(cliOpts, DEFAULT_BASE_URL)
+  process.exit(code)
+}
+
+const baseUrl = (cliOpts.baseUrl || process.env.NEBULA_API_BASE || DEFAULT_BASE_URL).trim()
+const apiKey = (cliOpts.apiKey || process.env.NEBULA_API_KEY || '').trim()
 
 const client = new NebulaClient({ baseUrl, apiKey })
 
 const server = new McpServer({
   name: 'nebula-ai-studio',
-  version: '1.0.0',
+  version: PACKAGE_VERSION,
 })
 
 function okJson(data: unknown, markdownPrefix?: string) {

@@ -1,6 +1,6 @@
 {
   "name": "nebula-ai-mcp-server",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "MCP Server for Nebula AI Studio — Multimodal AI Image, Layer Split, Transparent Cutout, Vector SVG, and Cinematic Video generation with local file upload & auto-download for Codex, Claude Code, Claude Desktop, Antigravity, and Cursor.",
   "license": "MIT",
   "author": "HuaAdmin",
@@ -48,6 +48,7 @@
   },
   "scripts": {
     "build": "tsc",
+    "test": "npm run build && node --test test/*.test.mjs",
     "prepublishOnly": "npm run build",
     "start": "node dist/index.js",
     "dev": "tsc && node dist/index.js"

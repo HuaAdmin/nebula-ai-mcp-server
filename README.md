@@ -31,7 +31,36 @@
 
 ---
 
-### Step 2: Connect Your AI Client
+### Step 2: One-Command Auto Setup / 一条命令自动写入配置（v1.1.0+ 推荐）
+
+Works identically on **Windows (PowerShell / CMD), macOS, and Linux** — automatically merges Nebula MCP into your AI client config without overwriting existing MCP servers, and verifies your API key:
+
+```bash
+# Claude Desktop
+npx -y nebula-ai-mcp-server@latest setup --client claude-desktop --api-key nb_sk_live_YOUR_API_KEY --base-url https://image.yunserver.cv
+
+# Antigravity
+npx -y nebula-ai-mcp-server@latest setup --client antigravity --api-key nb_sk_live_YOUR_API_KEY --base-url https://image.yunserver.cv
+
+# OpenAI Codex (Desktop / CLI)
+npx -y nebula-ai-mcp-server@latest setup --client codex --api-key nb_sk_live_YOUR_API_KEY --base-url https://image.yunserver.cv
+
+# Claude Code CLI
+npx -y nebula-ai-mcp-server@latest setup --client claude-code --api-key nb_sk_live_YOUR_API_KEY --base-url https://image.yunserver.cv
+
+# Cursor / Windsurf
+npx -y nebula-ai-mcp-server@latest setup --client cursor --api-key nb_sk_live_YOUR_API_KEY --base-url https://image.yunserver.cv
+npx -y nebula-ai-mcp-server@latest setup --client windsurf --api-key nb_sk_live_YOUR_API_KEY --base-url https://image.yunserver.cv
+
+# Verify API key & connection anytime
+npx -y nebula-ai-mcp-server@latest doctor --api-key nb_sk_live_YOUR_API_KEY --base-url https://image.yunserver.cv
+```
+
+> You can also pass `--api-key` and `--base-url` directly when starting the stdio server (`npx -y nebula-ai-mcp-server --api-key ... --base-url ...`).
+
+---
+
+### Manual Client Configuration / 手动配置方式
 
 #### 1. Claude Code CLI
 ```bash

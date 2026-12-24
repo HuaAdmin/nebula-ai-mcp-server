@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "nebula-ai-studio": {
+      "url": "https://image.yunserver.cv/mcp",
+      "headers": {
+        "Authorization": "Bearer nb_sk_live_REPLACE_WITH_YOUR_KEY"
+      }
+    }
+  }
+}

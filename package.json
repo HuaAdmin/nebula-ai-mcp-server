@@ -1,0 +1,63 @@
+{
+  "name": "nebula-ai-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP Server for Nebula AI Studio — Multimodal AI Image, Layer Split, Transparent Cutout, Vector SVG, and Cinematic Video generation with local file upload & auto-download for Codex, Claude Code, Claude Desktop, Antigravity, and Cursor.",
+  "license": "MIT",
+  "author": "HuaAdmin",
+  "homepage": "https://image.yunserver.cv/developer",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HuaAdmin/nebula-ai-mcp-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/HuaAdmin/nebula-ai-mcp-server/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "ai-image-generation",
+    "ai-video-generation",
+    "image-to-image",
+    "image-to-video",
+    "layer-split",
+    "cutout",
+    "svg",
+    "claude-code",
+    "claude-desktop",
+    "codex",
+    "chatgpt",
+    "antigravity",
+    "cursor",
+    "nebula-ai"
+  ],
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "nebula-mcp": "./dist/index.js",
+    "nebula-ai-mcp-server": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "examples"
+  ],
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build",
+    "start": "node dist/index.js",
+    "dev": "tsc && node dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "typescript": "^5.7.3"
+  }
+}

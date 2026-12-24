@@ -1,0 +1,11 @@
+[mcp_servers.nebula_ai_studio]
+url = "https://image.yunserver.cv/mcp"
+http_headers = { Authorization = "Bearer nb_sk_live_REPLACE_WITH_YOUR_KEY" }
+
+# Optional: Local Stdio mode (adds upload_local_file & download_task_outputs)
+# [mcp_servers.nebula_ai_local]
+# command = "npx"
+# args = ["-y", "nebula-ai-mcp-server"]
+# [mcp_servers.nebula_ai_local.env]
+# NEBULA_API_BASE = "https://image.yunserver.cv"
+# NEBULA_API_KEY = "nb_sk_live_REPLACE_WITH_YOUR_KEY"

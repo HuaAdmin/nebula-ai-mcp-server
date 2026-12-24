@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "nebula-ai-studio": {
+      "command": "npx",
+      "args": ["-y", "nebula-ai-mcp-server"],
+      "env": {
+        "NEBULA_API_BASE": "https://image.yunserver.cv",
+        "NEBULA_API_KEY": "nb_sk_live_REPLACE_WITH_YOUR_KEY"
+      }
+    }
+  }
+}
